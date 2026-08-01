@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="glow-top" aria-hidden="true"></div>
+
+  <header class="p-head">
+    <div class="p-logo">译</div>
+    <div class="p-title">
+      <div class="p-name">灵译 Lingual AI</div>
+      <div class="p-sub" id="popStatus">加载中…</div>
+    </div>
+    <label class="switch" title="开关全页翻译（Alt+A）">
+      <input type="checkbox" id="masterToggle">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="p-section">
+    <div class="p-row">
+      <span class="p-label">目标语言</span>
+      <div class="p-select">
+        <select id="targetLang"></select>
+      </div>
+    </div>
+    <div class="p-row">
+      <span class="p-label">翻译平台</span>
+      <div class="p-select">
+        <select id="engine"></select>
+      </div>
+    </div>
+    <div class="p-row">
+      <span class="p-label">显示模式</span>
+      <div class="seg" id="modeSeg">
+        <button data-mode="bilingual" class="seg-btn active">双语</button>
+        <button data-mode="replace" class="seg-btn">纯翻译</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section p-actions">
+    <button id="translateNow" class="btn btn-primary">立即翻译</button>
+    <button id="openOptions" class="btn btn-ghost" title="打开设置" aria-label="打开设置">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </section>
+
+  <section class="p-section p-sites">
+    <button id="siteAlways" class="chip chip-always">总是翻译此网站</button>
+    <button id="siteNever" class="chip chip-never">从不翻译此网站</button>
+  </section>
+
+  <footer class="p-foot" id="popFoot">—</footer>
+  <script src="popup.js"></script>
+</body>
+</html>
