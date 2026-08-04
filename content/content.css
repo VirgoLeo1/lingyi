@@ -1,0 +1,277 @@
+/* 灵译 Lingual AI — content styles */
+
+.lingyi-dst,
+.lingyi-replace {
+  text-decoration: inherit;
+  letter-spacing: normal;
+  max-width: 95%;
+}
+
+.lingyi-dst {
+  margin-left: 4px;
+}
+
+/* 段落整段译文：双语模式下译文整体显示在原文段落下方，样式完全继承原文（颜色/字号/字体） */
+.lingyi-dst-block {
+  display: block;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px 0 12px;
+  margin-left: 0;
+  white-space: pre-line;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.lingyi-dst-block.lingyi-placeholder {
+  display: block;
+  width: fit-content;
+  min-width: 48px;
+  margin: 8px 0 12px;
+  margin-left: 0;
+  color: inherit;
+}
+/* 短译文（≤8 字符）强制单行：窄容器里也不会一字一行竖排 */
+.lingyi-dst-block[data-short="1"] {
+  white-space: nowrap;
+  max-width: none;
+  overflow: visible;
+}
+
+/* 状态栏 */
+#lingyi-overlay {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 2147483646;
+  width: 260px;
+  background: rgba(17, 24, 39, 0.94);
+  color: #e5e7eb;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font: 12px/1.5 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  cursor: grab;
+  user-select: none;
+  backdrop-filter: blur(8px);
+  transition: opacity 0.2s ease;
+}
+#lingyi-overlay .lingyi-ov-title {
+  font-weight: 700;
+  font-size: 11px;
+  opacity: 0.75;
+  margin-bottom: 4px;
+}
+#lingyi-overlay .lingyi-ov-text {
+  font-size: 12px;
+  word-break: break-word;
+  white-space: pre-line;
+}
+#lingyi-overlay .lingyi-ov-bar {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+#lingyi-overlay .lingyi-ov-progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+#lingyi-overlay .lingyi-ov-cancel {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+#lingyi-overlay .lingyi-ov-cancel:hover {
+  color: #fff;
+}
+
+/* 图片翻译悬浮按钮 */
+.lingyi-img-btn {
+  position: fixed;
+  z-index: 2147483645;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(17, 24, 39, 0.92);
+  color: #fff;
+  font: 700 14px/1 system-ui, "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.lingyi-img-btn:hover {
+  transform: scale(1.12);
+  background: rgba(37, 99, 235, 0.95);
+}
+
+/* 图片翻译覆盖层 */
+.lingyi-img-overlay {
+  position: fixed;
+  z-index: 2147483644;
+  pointer-events: none;
+  background: transparent;
+}
+.lingyi-img-block {
+  position: absolute;
+  box-sizing: border-box;
+  overflow: visible;
+  background: rgba(0, 0, 0, 0.82);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2px 4px;
+  font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  line-height: 1.2;
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+.lingyi-img-close {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(220, 38, 38, 0.95);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 2;
+}
+.lingyi-img-spinner {
+  position: fixed;
+  z-index: 2147483646;
+  background: rgba(17, 24, 39, 0.92);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font: 12px/1.4 system-ui, "Microsoft YaHei", sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+/* 加载占位样式 */
+.lingyi-placeholder {
+  display: inline-block;
+  vertical-align: baseline;
+  margin-left: 4px;
+  color: #8b93ad;
+  font-size: 0.92em;
+}
+.lingyi-loading-dots {
+  animation: lingyi-blink 1s ease-in-out infinite;
+}
+.lingyi-loading-blink {
+  animation: lingyi-blink 1.2s ease-in-out infinite;
+  letter-spacing: 1px;
+}
+.lingyi-loading-skeleton {
+  width: 3.4em;
+  height: 0.95em;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(148,163,184,0.18), rgba(148,163,184,0.4), rgba(148,163,184,0.18));
+  background-size: 200% 100%;
+  animation: lingyi-skeleton 1.2s linear infinite;
+}
+@keyframes lingyi-blink {
+  50% { opacity: 0.3; }
+}
+@keyframes lingyi-skeleton {
+  from { background-position: 120% 0; }
+  to { background-position: -80% 0; }
+}
+
+/* 选中文本翻译面板 */
+.lingyi-panel {
+  position: fixed;
+  z-index: 2147483647;
+  max-width: 420px;
+  background: rgba(17, 24, 39, 0.96);
+  color: #e5e7eb;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font: 13px/1.6 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+}
+.lingyi-panel .lingyi-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  font-size: 11px;
+  opacity: 0.7;
+}
+.lingyi-panel .lingyi-panel-close {
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.lingyi-panel .lingyi-panel-close:hover {
+  color: #fff;
+}
+.lingyi-panel .lingyi-panel-body {
+  white-space: pre-line;
+  word-break: break-word;
+}
+.lingyi-panel .lingyi-panel-copy {
+  margin-top: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: #cbd5e1;
+  border-radius: 6px;
+  font-size: 11px;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+.lingyi-panel .lingyi-panel-copy:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* 提示 toast */
+.lingyi-toast {
+  position: fixed;
+  z-index: 2147483647;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  background: rgba(17, 24, 39, 0.94);
+  color: #f9fafb;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font: 12px/1.5 system-ui, "Microsoft YaHei", sans-serif;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  animation: lingyi-fade 3s forwards;
+}
+@keyframes lingyi-fade {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
