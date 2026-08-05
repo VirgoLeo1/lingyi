@@ -1,0 +1,19 @@
+# 忽略所有子项目目录
+NO1/
+WinClaw/
+chongwu/
+fanyi/
+jijin/
+jiyi/
+omni/
+skills/
+medicalAPP/
+.kilo/
+AI-/
+AIzhushou/
+宠物/
+lingyi/.git/
+*.iml
+node_modules/
+.DS_Store
+Thumbs.db
