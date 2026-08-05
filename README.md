@@ -31,7 +31,7 @@
 
 **已打包版：** 如果你不想从源码安装，可直接下载最新 release：
 
-[Download v1.3.9](https://github.com/VirgoLeo1/lingyi/releases/tag/v1.3.9)
+[Download v1.4.0](https://github.com/VirgoLeo1/lingyi/releases/tag/v1.4.0)
 
 下载 lingyi.zip 后，解压到任意目录，再回到扩展页选择该目录加载即可。
 
