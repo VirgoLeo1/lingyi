@@ -1,4 +1,4 @@
-// 灵译 — popup 控制器
+// 灵译 — popup 控制器（新版）
 const LANGUAGES = [
   ["zh-CN", "简体中文"], ["zh-TW", "繁體中文"], ["en", "English"], ["ja", "日本語"], ["ko", "한국어"],
   ["fr", "Français"], ["de", "Deutsch"], ["es", "Español"], ["pt", "Português"], ["it", "Italiano"],
@@ -15,26 +15,19 @@ const ENGINES = [
 let config = null;
 let host = "";
 let pageTranslated = false;
-
 const $ = (id) => document.getElementById(id);
 
 function send(msg) {
   return chrome.runtime.sendMessage(msg).catch(() => null);
 }
-
 async function getTab() {
   const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
   return tabs[0] || null;
 }
-
 async function sendToTab(msg) {
   const tab = await getTab();
   if (!tab || !tab.id) return null;
-  try {
-    return await chrome.tabs.sendMessage(tab.id, msg);
-  } catch (e) {
-    return null;
-  }
+  try { return await chrome.tabs.sendMessage(tab.id, msg); } catch (e) { return null; }
 }
 
 function initSelects() {
@@ -44,14 +37,15 @@ function initSelects() {
 
 function renderButton() {
   const btn = $("translateNow");
+  const textEl = btn.querySelector(".btn-text");
   if (pageTranslated) {
-    btn.textContent = "显示原文";
-    btn.classList.remove("btn-primary");
+    if (textEl) textEl.textContent = "显示原文";
+    btn.classList.remove("btn-main");
     btn.classList.add("btn-restore");
   } else {
-    btn.textContent = "立即翻译";
+    if (textEl) textEl.textContent = "立即翻译";
     btn.classList.remove("btn-restore");
-    btn.classList.add("btn-primary");
+    btn.classList.add("btn-main");
   }
 }
 
@@ -59,16 +53,21 @@ function applyState() {
   if (!config) return;
   $("targetLang").value = config.targetLang || "zh-CN";
   $("engine").value = config.engine || "google";
-  // 顶部开关只反映当前页面真实翻译状态（不自动开关，避免把用户手动关掉的开关又弹回开）
   $("masterToggle").checked = !!pageTranslated;
+
   document.querySelectorAll(".seg-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.mode === (config.renderMode || "bilingual"));
   });
+
   const engineName = ENGINES.find(([v]) => v === config.engine);
   const langName = LANGUAGES.find(([v]) => v === config.targetLang);
   $("popStatus").textContent = (engineName ? engineName[1] : config.engine) + " · " + (langName ? langName[1] : config.targetLang);
-  var auto = config.autoTranslateAll !== false || config.autoTranslate ? " · 全局自动翻译开" : "";
-  $("popFoot").innerHTML = host ? "<b>" + host.replace(/[<>&"]/g, "") + "</b>" + auto : "未检测到页面";
+
+  const auto = config.autoTranslateAll !== false || config.autoTranslate ? " · 全局自动翻译开" : "";
+  $("popFoot").innerHTML = host
+    ? `<span class="foot-text"><b>${host.replace(/[<>&"]/g, "")}</b>${auto}</span>`
+    : `<span class="foot-text">未检测到页面</span>`;
+
   const always = (config.siteAlways || []).some((h) => host === h || host.endsWith("." + h));
   const never = (config.siteNever || []).some((h) => host === h || host.endsWith("." + h));
   $("siteAlways").classList.toggle("active", !!always);
@@ -106,7 +105,6 @@ async function init() {
     await send({ type: "set-config", config: { targetLang: e.target.value } });
     config.targetLang = e.target.value;
     applyState();
-    // 已翻译页面自动重翻（content 端监听 config-updated 处理）
   });
 
   $("engine").addEventListener("change", async (e) => {
